@@ -258,7 +258,7 @@ function hero() {
     if (W >= 700) {
       // [x, y, z, scale] in world units
       const P = [[3.0, 1.0, 0, 0.8], [-4.8, 2.3, -1, 0.55], [5.4, 0.9, -2, 0.6], [5.1, -1.9, -1, 0.62], [0.9, 2.55, -2.5, 0.45], [-5.6, -2.4, -1.5, 0.4]];
-      items.forEach((it, i) => { const [x, y, z, s] = P[i]; it.base = new THREE.Vector3(x, y, z); it.scale = s; });
+      items.forEach((it, i) => { const [x, y, z, s] = P[i]; it.base = new THREE.Vector3(x, y, z); it.scale = s; it.o.visible = true; });
       return;
     }
     // Phones: place objects in the free space between the label and the headline, measured in pixels
@@ -266,11 +266,12 @@ function hero() {
     const top = canvas.getBoundingClientRect().top, rel = el => el.getBoundingClientRect();
     const zt = rel(label).bottom - top + 8, wt = rel(word).top - top, zb = rel(h1).top - top - 8;
     const band = Math.max(wt - zt, 36), zone = zb - zt;
-    const wh = rel(word).height, phone = Math.min(band * 0.92, zone * 0.96, W * 0.95);
+    const phone = Math.min(band * 0.86, zone * 0.9, W * 0.9);
+    // Phones stay minimal: just the phone and one heart; the other objects are hidden.
     // [x as share of width, y in px, height in px]
     const P = [
-      [0.74, zt + phone / 2, phone],
-      [0.12, zt + band * 0.42, Math.min(band * 0.62, 96)],
+      [0.7, zt + phone / 2, phone],
+      [0.2, zt + band * 0.5, Math.min(band * 0.42, 72)],
       [0.38, zt + band * 0.3, Math.min(band * 0.5, 74)],
       [0.47, zt + band * 0.78, Math.min(band * 0.5, 70)],
       [0.24, zt + band * 0.82, Math.min(band * 0.5, 76)],
@@ -280,6 +281,7 @@ function hero() {
       const [fx, py, h] = P[i];
       it.base = new THREE.Vector3((fx * W - W / 2) * k, -(py - H / 2) * k, i === 0 ? 0 : -0.3);
       it.scale = (h * k) / SIZE[i];
+      it.o.visible = i < 2;
     });
   }
   layout(); new ResizeObserver(layout).observe(canvas); addEventListener('load', layout);

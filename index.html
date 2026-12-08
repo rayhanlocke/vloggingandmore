@@ -229,7 +229,7 @@ body.menu-open{overflow:hidden}
 .preview{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;border-radius:10px;pointer-events:none;z-index:25;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-4deg);transition:opacity .3s,transform .45s var(--ease);display:grid;place-items:center;padding:var(--s5);text-align:center;box-shadow:0 30px 60px -20px rgba(20,22,26,.45)}
 .preview.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
 .preview span{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.05}
-@media(max-width:860px){.work-head{grid-template-columns:1fr}.row a,.row .inner{grid-template-columns:40px 1fr 24px}.row .kind,.row .yr{display:none}.preview{display:none}.work{padding-block:var(--s9)}}
+@media(max-width:860px){.row .name{font-size:clamp(19px,5.6vw,34px)}.work-head{grid-template-columns:1fr}.row a,.row .inner{grid-template-columns:40px 1fr 24px}.row .kind,.row .yr{display:none}.preview{display:none}.work{padding-block:var(--s9)}}
 
 /* calculator */
 .calc{background:var(--navy);color:#fff;padding-block:var(--s10)}
@@ -468,8 +468,8 @@ html.lenis .pill{transition:background .25s}
       <p>Real projects for real Kuwait businesses.<span class="hover-only"> Hover a row to take a peek.</span></p>
     </div>
     <ul class="rows">
-      <li class="row" data-color="#beff3c" data-fg="#14161a" data-title="AK Food Vlogg" data-img="assets/img/work/ak-portrait.jpg">
-        <a href="https://www.akfoodvlog.com" target="_blank" rel="noopener"><span class="idx">01</span><span class="name">AK Food Vlogg</span><span class="kind">Content strategy, Meta ads, website</span><span class="yr">2025–26</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <li class="row" data-color="#beff3c" data-fg="#14161a" data-title="www.akfoodvlog.com" data-img="assets/img/work/ak-portrait.jpg">
+        <a href="https://www.akfoodvlog.com" target="_blank" rel="noopener"><span class="idx">01</span><span class="name">www.<wbr>akfoodvlog.com</span><span class="kind">Content strategy, Meta ads, website</span><span class="yr">2025–26</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </li>
       <li class="row" data-color="#14161a" data-fg="#fff" data-title="Albal" data-img="assets/img/work/albal.jpg">
         <a href="https://rayhanlocke.github.io/albal-site/" target="_blank" rel="noopener"><span class="idx">02</span><span class="name">Albal</span><span class="kind">Restaurant website, English &amp; Arabic</span><span class="yr">2026</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
